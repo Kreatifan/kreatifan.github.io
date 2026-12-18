@@ -1,0 +1,5 @@
+# Local research and Blender intermediates aren't public site files.
+/Project Context/
+/.render-cache/
+__pycache__/
+*.blend1

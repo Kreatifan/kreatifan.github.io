@@ -1,0 +1,147 @@
+/* Keep the same navigation and role colors across the static pages. */
+.header { background:white; box-shadow:none }
+.navwrap nav { gap:clamp(12px,1.48vw,24px); white-space:nowrap }
+.split > *, .directory > * { min-width:0 }
+.rolehero .actions { align-items:center; gap:14px 20px }
+.rolehero .skip { margin:0 }
+.section h1, .section h2 { text-wrap:balance }
+.section h1 { font-size:clamp(40px,5.2vw,70px) }
+.section p { text-wrap:pretty }
+.flight { width:90%; justify-self:center; overflow:visible }
+.plane, .face, .people svg, .logo-story img { transition:transform .4s cubic-bezier(.2,.9,.35,1.4); transform-origin:center }
+.flight:hover .plane { transform:translate(14px,-12px) rotate(-6deg) }
+.logo-story img { width:46%; margin:auto; transform:rotate(-9deg) }
+.logo-story img:hover { transform:rotate(7deg) }
+.logo-story strong { color:#7838b6 }
+.logo-story b, .folds a { color:var(--blue) }
+.manifesto { text-align:center; background:radial-gradient(ellipse closest-side,#f2ebff,transparent) }
+.manifesto h2,.manifesto h3 { margin:0 auto 12px; font-size:21px }
+.manifesto p:first-of-type { max-width:1000px; margin:0 auto 42px; color:var(--dark); font-size:clamp(30px,4vw,56px); font-weight:800; line-height:1.17; letter-spacing:-.04em; text-wrap:balance }
+.manifesto .lead { margin:auto }
+.people { display:flex; align-items:flex-start; gap:6%; margin-top:48px }
+.people article { flex:1; min-width:0 }
+.people article:nth-child(2) { margin-top:64px }
+.people svg { width: min(72%,195px); display:block; margin:0 0 22px }
+.people article:nth-child(2) svg { transform:rotate(8deg) }
+.people article:hover svg { transform:rotate(-10deg) translateY(-9px) }
+.people article:hover .face { transform:translate(7px,-6px) }
+.people h3 { font-size:34px; margin-bottom:5px }
+.people p { margin-top:12px; font-size:17px }
+.invite { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap }
+.invite h2 { max-width:650px; font-size:clamp(40px,5vw,66px); margin:0 }
+.invite .button { background:var(--dark); padding:20px 26px }
+.directory { padding:65px 0; display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:32px }
+.directory div { display:flex; flex-direction:column; align-items:flex-start; gap:10px }
+.directory strong { margin-bottom:6px }
+.directory a:not(.brand), .directory p, .directory small { color:var(--muted); font-size:15px }
+.directory a:hover { color:var(--blue) }
+.directory a[href="kreator.html"]:hover { color:#7838b6 }
+.folds summary, .faq summary { display:flex; justify-content:space-between; align-items:center; gap:18px; list-style:none; cursor:pointer; font-weight:750; font-size:clamp(19px,2vw,28px); letter-spacing:-.03em; padding:13px 0 }
+summary::-webkit-details-marker { display:none }
+summary::after { content:'+'; flex:0 0 1em; line-height:1; text-align:center; color:var(--accent); transition:transform .2s }
+details[open] summary::after { transform:rotate(45deg) }
+details[open] summary, .creator #cara h2 { color:var(--accent) }
+details[open] p { padding-bottom:20px; animation:tour-entry .3s ease-out }
+.faq details { background:none; margin:0; padding:0 }
+.faq summary { font-size:21px }
+.demo h2 { margin-bottom:48px }
+.choices { display:flex; flex-direction:column; align-items:flex-start; gap:6px }
+.choices button { font-size:clamp(22px,2.4vw,34px); font-weight:700; letter-spacing:-.04em; text-align:left; line-height:1.25; border:0; background:none; color:var(--muted); padding:10px 0; transition:color .2s,transform .2s }
+.choices button:hover,.choices [aria-pressed=true] { color:var(--accent); transform:translateX(7px) }
+.choices [aria-pressed=true]::after { content:' ↗' }
+.sample { width:90%; max-width:430px; justify-self:center; transform:rotate(2deg); background:var(--tint); padding:24px; border-radius:22px; position:relative }
+.sample img { width:100%; aspect-ratio:2.6; object-fit:cover; border-radius:12px }
+.sample-page { padding:18px 6px; min-height:214px; animation:tour-entry .3s ease-out }
+.sample-page strong { display:block; color:var(--accent); font-size:clamp(29px,3vw,42px); line-height:1.25; letter-spacing:-.04em }
+.sample-page p { margin-top:14px; font-size:16px }
+.sample small { padding-left:6px; color:var(--muted) }
+#contact { display:grid; gap:15px; grid-template-columns:minmax(0,1fr) }
+#contact label { display:grid; gap:7px; font-weight:700 }
+#contact input,#contact select,#contact textarea { width:100%; min-width:0; font:inherit; font-weight:500; padding:15px; border:0; border-radius:12px; background:#f1f4fc; color:var(--dark); resize:vertical }
+#contact .button { justify-self:start }
+#contact [role=status] { font-size:16px; min-height:1.65em }
+#contact small { color:var(--muted) }
+#contact small a, #privasi a { color:var(--blue); text-decoration:underline }
+#contact button:disabled { opacity:.75; cursor:progress }
+#contact[data-state=sent] [role=status] { color:#126546 }
+#contact[data-state=error] [role=status] { color:#a22d39 }
+#contact :is(textarea,select):focus-visible { outline:3px solid #ff9d50; outline-offset:4px }
+.contact { padding-block:clamp(40px,5vw,80px) }
+@media(max-width:1200px) {
+  .navwrap>.button { display:none }
+}
+/* Place the funding readout below the phone on narrow two-column layouts. */
+@media(min-width:761px) and (max-width:1140px) {
+  .phone-scene { grid-template-rows:490px auto; align-content:center; gap:24px; min-height:0 }
+  .float-info {
+    position:static; width:min(100%,298px); padding:14px 17px;
+    display:grid; grid-template-columns:1fr auto; gap:6px 10px;
+  }
+  .float-info strong { grid-row:1; grid-column:2 }
+  .float-info p,.float-info .bar { margin:0; grid-column:1/-1 }
+}
+@media(min-width:761px) and (max-width:1140px) and (max-height:735px) {
+  .phone-scene { grid-template-rows:425px auto; gap:16px }
+  .phone { scale:.85 }
+}
+@media(min-width:761px) and (max-width:980px) {
+  .navwrap { padding:12px 16px; gap:8px }
+  .navwrap nav { font-size:13px; gap:10px }
+  .navwrap .brand .wordmark { width:92px }
+  .split { gap:26px }
+  .hero-stage { gap:12px }
+  .hero-copy .actions .button { font-size:13px; padding:13px 10px }
+}
+@media(max-width:960px) {
+  .dashboard { grid-template-columns:1fr; transform:none }
+  .dash-side { display:none }
+  .dash-main { padding:16px }
+  .metrics div { padding:9px }
+  .directory { grid-template-columns:1fr 1fr }
+}
+@media(max-width:760px) {
+  .navwrap nav { gap:12px }
+  .section h1 { font-size:clamp(37px,10vw,56px) }
+  .flight { max-width:320px; margin-top:20px }
+  .people { display:grid; gap:34px; margin-top:26px }
+  .people article:nth-child(2) { margin-top:0 }
+  .people svg { float:left; width:23%; margin:0 18px 12px 0 }
+  .people p { clear:both }
+  .logo-story img { max-width:140px }
+  .demo h2 { margin-bottom:24px }
+  .choices { flex-direction:row; flex-wrap:wrap; gap:4px 15px }
+  .choices button { font-size:16px; padding:8px 0 }
+  .choices button:hover,.choices [aria-pressed=true] { transform:none }
+  .choices [aria-pressed=true]::after { content:'' }
+  .sample { transform:none; padding:16px; width:100% }
+  .sample-page { min-height:180px }
+  .directory { padding:40px 0; gap:28px 16px }
+  .directory div:first-child { grid-column:1/-1 }
+  .directory a:not(.brand) { font-size:14px }
+  #contact { margin-top:20px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .people article:hover svg,.people article:hover .face,.flight:hover .plane { transform:none }
+}
+.simulation { display:block; margin-top:14px; font-size:14px; font-weight:700 }
+.simulation input { display:block; width:100%; margin:5px 0; accent-color:var(--accent); cursor:pointer }
+.sample:has(.simulation) .sample-page { min-height:260px }
+.tour-messages { grid-template-columns:minmax(0,1fr) }
+@media(max-width:860px) {
+  .navwrap .brand .wordmark { width:88px }
+  .menu { display:block; border:0; background:#f2f4fa; border-radius:9px; padding:8px 13px; color:var(--dark); font-weight:700 }
+  .navwrap nav {
+    display:none; flex-direction:column; gap:0; font-size:16px; padding:8px 20px 20px;
+    position:absolute; top:100%; left:0; width:100%; background:white;
+    max-height:calc(100dvh - 80px); overflow:auto; box-shadow:0 18px 20px #1720390a;
+  }
+  .navwrap nav.open { display:flex }
+  .navwrap nav a { padding:10px 0 }
+}
+@media(max-width:760px) {
+  .rolehero .actions { gap:12px }
+  .hero-stage .tour-message h1 { font-size:min(10.8vw,56px) }
+  .intro h1 { overflow-wrap:anywhere }
+}
+#lelang h3 { margin:18px 0 8px }
+.sample a,.faq a { color:var(--accent); text-decoration:underline }

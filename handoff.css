@@ -1,0 +1,134 @@
+/* Scroll space belongs to the story. All four chapters share one stage. */
+.rescue-scroll {
+  --bar-height:80px;
+  --actor:#7838b6;
+  --tint:#e2d7fc;
+  --title:clamp(44px,5.25vw,71px);
+  height:400svh;
+  background:#fbfaff;
+  isolation:isolate;
+}
+.rescue-scroll[data-chapter="1"] { --actor:#526078; --tint:#dce2ed }
+.rescue-scroll[data-chapter="2"] { --actor:#b35008; --tint:#ffe0ba }
+.rescue-scroll[data-chapter="3"] { --actor:#7838b6; --tint:#e4d7ff }
+.rescue-stage {
+  position:sticky;
+  top:var(--bar-height);
+  height:calc(100svh - var(--bar-height));
+  display:grid;
+  align-items:center;
+  overflow:clip;
+}
+.rescue-layout.wrap {
+  width:min(1270px,calc(100% - 8vw));
+  display:grid;
+  grid-template-columns:44% 56%;
+  grid-template-rows:auto auto;
+  grid-template-areas:"copy scene" "actions scene";
+  align-items:center;
+}
+.story-copy { grid-area:copy; align-self:end; z-index:1 }
+.story-title {
+  font-size:var(--title); margin:0; font-weight:800;
+  line-height:1.09; letter-spacing:-.05em;
+}
+.story-title em { display:block; font-style:normal; color:var(--actor) }
+.story-title,.story-script { display:grid }
+.story-title span,.story-script p { grid-area:1/1 }
+/* Reserve space for the longest caption so the hands and controls stay put. */
+.story-copy [hidden] { display:block; visibility:hidden }
+.story-script { margin-top:24px; max-width:510px; padding-right:12px }
+.story-script p {
+  font-size:clamp(17px,1.5vw,21px); line-height:1.55;
+  min-height:6.2em; margin:0; text-wrap:pretty;
+}
+.story-copy :is(span,p):not([hidden]) { animation:chapter-in .34s ease-out }
+@keyframes chapter-in {
+  from { opacity:0; transform:translateY(9px) }
+}
+.story-actions { grid-area:actions; align-self:start; z-index:1 }
+.story-actions .tour-controls { margin:18px 0 22px }
+.story-actions .tour-controls button { transition:background-color .2s, color .2s }
+.story-actions .tour-controls button[aria-pressed="true"] { color:white; background:var(--actor) }
+.story-actions .tour-controls button:hover { box-shadow:0 5px 15px #2a286619 }
+.playback { display:flex; align-items:center; gap:32px; font-weight:700; font-size:15px }
+.playback button {
+  display:inline-flex; align-items:center; gap:9px;
+  color:var(--dark); border:0; background:transparent; padding:10px 0;
+  min-width:9em;
+}
+.playback a { color:var(--blue) }
+.playback a:hover { text-decoration:underline }
+#replay svg { color:var(--actor) }
+#replay svg path { display:none }
+#replay:not([data-mode]) .play,#replay[data-mode="play"] .play,
+#replay[data-mode="pause"] .pause,#replay[data-mode="restart"] .restart { display:block }
+.handoff {
+  grid-area:scene; margin:0; position:relative;
+  width:min(107%,calc((100svh - var(--bar-height)) * 1.13));
+  aspect-ratio:8/7; justify-self:center; isolation:isolate;
+}
+.stage-window {
+  position:absolute; inset:0; clip-path:ellipse(49% 49% at 50% 50%);
+  background:radial-gradient(ellipse at 43% 32%,#ffffffb0,transparent 68%), var(--tint);
+  transition:background-color .5s ease;
+}
+.handoff canvas,.handoff img,.handoff .glints {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+.reel-poster[hidden] { display:none }
+.floor {
+  position:absolute; left:29%; width:42%; top:80%; height:11%;
+  background:radial-gradient(ellipse,#2e175752,transparent 69%);
+}
+.glints { overflow:visible; pointer-events:none }
+.glints g { transform-box:fill-box; transform-origin:center }
+.glints .gone { opacity:0 }
+@media(min-width:761px) and (max-width:1050px) {
+  .story-actions .tour-controls { gap:5px }
+  .story-actions .tour-controls button { padding:10px 9px; font-size:13px }
+  .story-script p { min-height:7.75em }
+}
+@media(max-width:960px) and (orientation:portrait), (max-width:600px) {
+  .rescue-scroll { --bar-height:66px; --title:min(11.3vw,6svh,50px) }
+  .rescue-layout.wrap {
+    width:calc(100% - 36px);
+    grid-template-columns:100%;
+    grid-template-areas:"copy" "scene" "actions"; grid-template-rows:auto auto auto;
+    justify-items:center; row-gap:clamp(8px,2svh,24px);
+  }
+  .story-copy { width:100%; text-align:center }
+  .story-script { margin:13px auto 0; padding:0; max-width:450px }
+  .story-script p {
+    font-size:clamp(15px,3.9vw,18px); line-height:1.45; min-height:5.8em; text-wrap:balance;
+  }
+  .handoff { width:min(105%,48svh,510px) }
+  .story-actions { width:100%; text-align:center }
+  .story-actions .tour-controls { margin:0 0 6px; justify-content:center; gap:5px }
+  .story-actions .tour-controls button { font-size:clamp(11px,3.3vw,15px); padding:10px 2.3vw }
+  .playback { justify-content:center; font-size:14px; gap:26px }
+}
+@media(max-width:760px) and (max-height:730px) and (orientation:portrait), (max-width:600px) and (max-height:730px) {
+  .rescue-layout.wrap { row-gap:8px }
+  .story-script { margin-top:10px }
+  .story-script p { font-size:14px }
+  .handoff { width:min(95%,43svh) }
+}
+@media(orientation:landscape) and (min-width:601px) and (max-height:620px) {
+  .rescue-layout.wrap { grid-template-columns:52% 48% }
+  .handoff { width:min(100%,calc((100svh - var(--bar-height))*1.07)) }
+  .rescue-scroll { --title:clamp(26px,7.6svh,42px) }
+  .story-script { margin-top:10px }
+  .story-script p { font-size:14px; min-height:5.8em; line-height:1.45 }
+  .story-actions .tour-controls { gap:4px; margin:8px 0 }
+  .story-actions .tour-controls button { padding:7px 9px; font-size:12px }
+  .playback { font-size:13px }
+  .playback button { padding:5px 0 }
+}
+/* Keep the scene reachable when content is taller than a zoomed viewport. */
+.rescue-scroll[data-inline] { height:auto }
+.rescue-scroll[data-inline] .rescue-stage { position:relative; top:auto; height:auto; padding:24px 0 }
+.rescue-scroll[data-inline] .handoff { width:min(100%,500px) }
+@media(prefers-reduced-motion:reduce) {
+  .rescue-scroll:not([data-motion]) .story-copy :is(span,p) { animation:none }
+}
