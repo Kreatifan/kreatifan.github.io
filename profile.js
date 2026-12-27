@@ -46,6 +46,7 @@ if (contact) {
     const timer = setTimeout(() => controller.abort(), 90000);
     button.disabled = true;
     fields.forEach(field => field.disabled = true);
+    const originalLabel = [...button.childNodes];
     button.textContent = 'Mengirim…';
     show('sending', 'Sedang menghubungi FormSubmit.');
     try {
@@ -68,7 +69,7 @@ if (contact) {
       clearTimeout(timer);
       button.disabled = false;
       fields.forEach(field => field.disabled = false);
-      button.textContent = 'Kirim pesan ↗';
+      button.replaceChildren(...originalLabel);
     }
   });
 }
