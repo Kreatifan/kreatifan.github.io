@@ -21,7 +21,7 @@
   const marks = $('.gone');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const small = matchMedia('(max-width:760px)').matches || navigator.connection?.saveData;
-  const frameWidth = small ? 592 : 896;
+  const frameWidth = small ? 480 : 704;
   const folder = 'assets/handoff/';
   const frames = 288;
   const perImage = 8;
@@ -33,7 +33,7 @@
   const mix = (a,b,p) => a+(b-a)*p;
   canvas.width = frameWidth;
   canvas.height = frameWidth*7/8;
-  ctx.imageSmoothingQuality = 'high';
+  ctx.imageSmoothingQuality = 'low';
 
   // Keep only the visible group and its immediate neighbours decoded.
   // The small overview provides a frame even when scrolling beyond the cache.
@@ -47,6 +47,7 @@
       try { await im.decode(); } catch { /* onload succeeded */ }
       if (key === 'overview') overview = im;
       else if (cache.get(key)?.im === im) cache.get(key).ready = true;
+      else return;
       paint();
     };
     im.onerror = () => {
@@ -78,22 +79,30 @@
     poster.hidden = true;
     canvas.dataset.frame = painted = tag;
   }
+  let settle;
   function seekFrame(frame) {
+    const skipping = Math.abs(frame-currentFrame)>2;
     const dir = frame>=currentFrame ? 1 : -1;
     currentFrame = frame;
     const page = Math.floor(frame/perImage);
     for (const key of cache.keys()) {
       if (Math.abs(key-page)>1) cache.delete(key);
     }
-    prepare(page);
-    if (!reduced.matches || section.hasAttribute('data-motion')) {
+    clearTimeout(settle);
+    if (skipping && overview) {
+      // Scrub from the overview instead of decoding every skipped sheet.
+      settle = setTimeout(()=>prepare(page), 80);
+    } else {
+      prepare(page);
+    }
+    if (!skipping && (!reduced.matches || section.hasAttribute('data-motion'))) {
       prepare(page+dir);
-      prepare(page-dir);
     }
     paint();
   }
 
   let chapter = -1;
+  let lastFrame = -1;
   let position = 0;
   function render(p) {
     position = clamp(p);
@@ -105,6 +114,9 @@
         b.setAttribute('aria-pressed', String(i === chapter));
       });
     }
+    const frame = Math.round(position*(frames-1));
+    if (frame === lastFrame) return;
+    lastFrame = frame;
     const phase = (a,b) => ease(clamp((p-a)/(b-a)));
     const lift = phase(.385,.55);
     const low = phase(.23,.395)-lift;
@@ -114,7 +126,7 @@
     marks.style.opacity = phase(.14,.19)-phase(.25,.32);
     floor.style.transform = 'translateX('+(6*low+9*phase(.79,.91))+'%) scale('+(1+.32*low)+')';
     floor.style.opacity = .46+.42*low;
-    seekFrame(Math.round(position*(frames-1)));
+    seekFrame(frame);
   }
 
   let start = 0, travel = 0, play = null, lastTick = 0, tickId = 0;
@@ -141,6 +153,7 @@
   function control() {
     const end = position>=.995;
     const mode = play ? 'pause' : end ? 'restart' : 'play';
+    if (replay.dataset.mode === mode) return;
     replay.dataset.mode = mode;
     replay.querySelector('span').textContent = play ? 'Jeda' : end ? 'Putar ulang' : 'Putar animasi';
   }
@@ -172,7 +185,7 @@
       render(mix(play.from,play.to,play.smooth ? ease(t) : t));
       // During a playback, keep the scroll position on this same frame.
       // Wheel, pointer and keyboard input return control immediately.
-      if (travel) {
+      if (travel && (t===1 || Math.abs(start+position*travel-observedTop)>=travel/frames)) {
         observedTop = start + position*travel;
         window.scrollTo({top:observedTop,behavior:'instant'});
       }
@@ -186,8 +199,8 @@
       control();
       return;
     }
-    const follow = 1-Math.exp(-elapsed/78);
-    render(position + Math.sign(change)*Math.min(Math.abs(change)*follow,elapsed/980));
+    const follow = 1-Math.exp(-elapsed/32);
+    render(position + change*follow);
     control();
     requestTick();
   }
@@ -214,7 +227,7 @@
       scrollTarget=position;
       control();
     } else {
-      move(stops[i], Math.abs(stops[i]-position)*2450+260, true);
+      move(stops[i], Math.abs(stops[i]-position)*600+160, true);
     }
   }));
 

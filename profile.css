@@ -21,7 +21,7 @@
 .flight:hover .plane { transform:translate(14px,-12px) rotate(-6deg) }
 .logo-story img { width:46%; margin:auto; transform:rotate(-9deg) }
 .logo-story img:hover { transform:rotate(7deg) }
-.logo-story strong { color:#7838b6 }
+.logo-story strong, .personas .creator { color:#7838b6 }
 .logo-story b, .folds a { color:var(--blue) }
 .manifesto { text-align:center; background:radial-gradient(ellipse closest-side,#f2ebff,transparent) }
 .manifesto h2,.manifesto h3 { margin:0 auto 12px; font-size:21px }
@@ -35,7 +35,19 @@
 .people article:hover svg { transform:rotate(-10deg) translateY(-9px) }
 .people article:hover .face { transform:translate(7px,-6px) }
 .people h3 { font-size:34px; margin-bottom:5px }
+.people .team-name { display:block; margin-bottom:12px; font-size:17px; font-weight:500; line-height:1.45; color:var(--muted) }
 .people p { margin-top:12px; font-size:17px }
+.team-social {
+  display:inline-flex; align-items:center; gap:7px; min-height:44px;
+  color:var(--blue); font-weight:700; font-size:16px; margin-top:10px;
+}
+.team-social:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:4px }
+@media(min-width:761px) {
+  .people { align-items:stretch }
+  .people article { display:flex; flex-direction:column; align-items:flex-start }
+  .people p { margin-bottom:10px }
+  .team-social { margin-top:auto }
+}
 .invite { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap }
 .invite h2 { max-width:650px; font-size:clamp(40px,5vw,66px); margin:0 }
 .invite .button { background:var(--dark); padding:20px 26px }
@@ -282,7 +294,8 @@ html:has(#funder-demo[open]) { overflow:hidden }
 .personas { grid-template-columns:repeat(4,1fr) }
 .pricing { grid-template-columns:repeat(3,1fr); margin-bottom:20px }
 .personas dt,.pricing dt { font-size:21px; font-weight:750; line-height:1.25; letter-spacing:-.02em }
-.personas span { display:block; margin-top:6px; font-size:15px; color:var(--blue) }
+.personas dt { color:var(--blue) }
+.logo-story .studio, .personas .studio { color:#b35008 }
 .personas dd,.pricing dd { margin:12px 0 0; color:var(--muted); line-height:1.6 }
 .business .lead,.research .lead { max-width:75ch }
 .business h3 { margin:36px 0 0; font-size:26px }
@@ -316,7 +329,6 @@ html:has(#funder-demo[open]) { overflow:hidden }
   .filter-buttons { width:100%; justify-content:space-between; gap:4px }
   .filter-buttons button { padding:10px clamp(3px,1.2vw,8px); font-size:clamp(12px,3.6vw,14px) }
   .personas { grid-template-columns:1fr }
-  .personas span { display:inline; margin-left:12px }
   .personas dd,.pricing dd { margin-top:6px }
 }
 

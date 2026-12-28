@@ -10,7 +10,7 @@
 }
 .rescue-scroll[data-chapter="1"] { --actor:#526078; --tint:#dce2ed }
 .rescue-scroll[data-chapter="2"] { --actor:#b35008; --tint:#ffe0ba }
-.rescue-scroll[data-chapter="3"] { --actor:#7838b6; --tint:#e4d7ff }
+.rescue-scroll[data-chapter="3"] { --actor:#b35008; --tint:#ffe0ba }
 .rescue-stage {
   position:sticky;
   top:var(--bar-height);
