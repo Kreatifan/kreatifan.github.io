@@ -85,6 +85,11 @@ input { width:100%; border:1px solid var(--line); border-radius:8px; padding:0 1
 .cover.art { color:#392d48; background:#f2c89f }
 .art span:last-child:before { background:var(--purple) }
 .cover.game { background:#111 url(assets/tpidtb-banner.png) center/cover }
+.phone img.cover { display:block; width:100%; padding:0; object-fit:contain; background:#fff }
+.phone img.cover.motopedia { background:#ffedbf }
+.phone img.cover.thumb { width:100px }
+.group.categories { flex-wrap:wrap; gap:4px }
+.categories .chip { padding-inline:7px }
 .cover.thumb { height:96px; width:100px; flex:none; justify-content:end; padding:10px; font-size:14px; white-space:pre-line; font-weight:700 }
 .cover.detail { height:196px }
 .cover.product { height:220px }

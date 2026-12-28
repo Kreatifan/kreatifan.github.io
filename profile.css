@@ -229,7 +229,7 @@ html:has(#funder-demo[open]) { overflow:hidden }
 .project { border-radius:0; box-shadow:none }
 .project-body { padding:18px 0 0 }
 @media(min-width:761px) {
-  .projects { grid-template-rows:repeat(6,auto); row-gap:0 }
+  .projects { grid-template-columns:repeat(5,minmax(0,1fr)); row-gap:0 }
   .project:not([hidden]) { display:grid; grid-row:span 6; grid-template-rows:subgrid; row-gap:0 }
   .project-body { display:grid; grid-row:span 5; grid-template-rows:subgrid; grid-template-columns:1fr auto; row-gap:0 }
   .project-body > :is(h3,p,.bar,.text-button) { grid-column:1/-1 }
@@ -238,6 +238,21 @@ html:has(#funder-demo[open]) { overflow:hidden }
 .project-body p { min-height:0; margin:6px 0 4px }
 .project .art { border-radius:12px; height:auto; aspect-ratio:2/1 }
 .project .art span { font-weight:700; letter-spacing:.1em }
+.project .motopedia { background:#ffedbf url("assets/motopedia.png") center/100% auto no-repeat; color:#582311 }
+.project .studio-days { background:#fff url("assets/studio-days.png") center top/cover no-repeat; justify-content:flex-start; box-shadow:inset 0 0 0 1px #d9e4e7 }
+.project .studio-days span { margin:0; color:#173e48; font-size:11px }
+@media(min-width:761px) and (max-width:1150px) {
+  .projects { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .projects:not(:has([hidden])) .project:nth-child(n+4) { margin-top:24px }
+}
+@media(min-width:1151px) {
+  .projects { column-gap:18px }
+  .project .art { padding:12px }
+  .project .art.aksara b { font-size:28px }
+  .project .art.kota { font-size:26px }
+  .project-body h3 { font-size:20px }
+  .project-body p { font-size:15px }
+}
 .project .kota {
   background:radial-gradient(circle at 75% 31%,#fff4ce 0 8%,transparent 8.4%),
     linear-gradient(172deg,#232653,#996997 45%,#ffa169 74%);
@@ -298,6 +313,8 @@ html:has(#funder-demo[open]) { overflow:hidden }
   .directory { padding-top:28px }
 }
 @media(max-width:520px) {
+  .filter-buttons { width:100%; justify-content:space-between; gap:4px }
+  .filter-buttons button { padding:10px clamp(3px,1.2vw,8px); font-size:clamp(12px,3.6vw,14px) }
   .personas { grid-template-columns:1fr }
   .personas span { display:inline; margin-left:12px }
   .personas dd,.pricing dd { margin-top:6px }

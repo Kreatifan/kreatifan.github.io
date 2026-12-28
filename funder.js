@@ -37,7 +37,7 @@
   ];
   const nav = current => '<nav aria-label="Main">'+navItems.map(([id,label,off,on])=>
     btn(id,`<img alt="" src="assets/funder/${current===id?on:off}.svg">${label}`,'',current===id?'aria-current="page"':'')).join('')+'</nav>';
-  root.innerHTML = `<link rel="stylesheet" href="funder.css">
+  root.innerHTML = `<link rel="stylesheet" href="funder.css?v=2">
     <div class="controls" lang="id"><b>DEMO</b><strong class="grow">Aplikasi pendukung</strong>
       ${btn('reset','Reset demo','', 'aria-haspopup="dialog"')}
       ${btn('close','<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M3 3L15 15M3 15L15 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>','','aria-label="Tutup prototipe"')}</div>
@@ -61,11 +61,15 @@
     {name:'Aksara Poster',category:'Art',studio:'Studio Aksara',creator:'Studio Aksara',stage:'Release',goal:8200000,raised:8200000,days:0,funders:64,
       description:'A collection of typographic illustrations inspired by Indonesian visual culture.',update:'The final prints are now available in the shop.',reward:'Art print',pledge:0},
     {name:'The Person I Desired to Be',category:'Games',studio:'Omenveil',creator:'Omenveil',stage:'Beta',goal:50000000,raised:36000000,days:61,funders:96,
-      description:'A psychological narrative game about Neptune, a student trying to rebuild her life after losing her memories.',update:'The next playable build is ready for testing.',reward:'Digital wallpaper pack',pledge:0}
+      description:'A psychological narrative game about Neptune, a student trying to rebuild her life after losing her memories.',update:'The next playable build is ready for testing.',reward:'Digital wallpaper pack',pledge:0},
+    {name:'Motopedia',category:'IP',studio:'Motopedia',creator:'Motopedia',stage:'Concept',goal:20000000,raised:8000000,days:45,funders:80,
+      description:'An automotive IP project. Funding figures and rewards are simulated for this demo.',update:'The Motopedia logo is ready.',reward:'Digital wallpaper',pledge:0},
+    {name:'Studio Days',category:'Comics',studio:'Studio Days',creator:'Studio Days',stage:'Concept',goal:15000000,raised:9000000,days:30,funders:90,
+      description:'A comic series featuring a cast of illustrated characters. Funding figures and rewards are simulated for this demo.',update:'Meet the cast in the Studio Days cover illustration.',reward:'Digital comic preview',pledge:0}
   ];
   const art = [
     ['','RUANG\nRIMBA','An Indonesian adventure'],['film','Lentera\nKota','Independent film'],
-    ['art','AKSARA','Art print collection'],['game','','']
+    ['art','AKSARA','Art print collection'],['game','',''],['motopedia'],['studio-days']
   ];
   const products = [
     {name:'Aksara — Art Print Collection',project:2,type:'Digital print',price:125000,format:'PDF / PNG',description:'Three typographic art prints inspired by Indonesian visual culture.'},
@@ -98,6 +102,9 @@
   const current = () => projects[projectId];
   const cover = (id,style='') => {
     const [theme,word,caption] = art[id];
+    if (theme==='motopedia' || theme==='studio-days') {
+      return `<img class="cover ${theme} ${style}" src="assets/${theme}.png" alt="${projects[id].name}">`;
+    }
     return `<div class="cover ${theme} ${style}">${!word||style==='thumb'?word:
       `<span>${caption}</span><strong>${word}</strong><span>Independent project</span>`}</div>`;
   };
@@ -167,7 +174,7 @@
         note('Follow a creator from their project page to see updates here.')+secondary('search','Find creators')),
       nav('home'),btn('search','Search'),false);
   }
-  const chips = shop => '<div class="group">'+(shop?['All','Art','Games','Film']:['All','Games','Film','Art']).map(c=>
+  const chips = shop => '<div class="group categories">'+(shop?['All','Art','Games','Film']:['All','Games','Comics','Film','IP','Art']).map(c=>
     btn('category:'+c,c,'chip'+(category===c?' selected':''))).join('')+'</div>';
   const cartLink = () => btn('cart','Cart'+(Object.keys(cart).length?' ('+Object.values(cart).reduce((a,b)=>a+b,0)+')':''));
   function results(shop) {
