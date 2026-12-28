@@ -1,3 +1,14 @@
+// Wait for the demo scripts to attach their dialog handlers.
+function openLinkedDemo() {
+  if (location.hash !== '#coba') return;
+  const trigger = document.getElementById('coba');
+  if (!trigger || document.querySelector('dialog[open]')) return;
+  trigger.focus({preventScroll:true});
+  trigger.click();
+}
+window.addEventListener('DOMContentLoaded', openLinkedDemo);
+window.addEventListener('hashchange', openLinkedDemo);
+
 /* Product walkthroughs share a single example project. */
 const choices = [...document.querySelectorAll('.choices button')];
 const pages = [...document.querySelectorAll('.sample-page')];

@@ -808,9 +808,12 @@
     if (event.target===dialog) dialog.close();
   });
   dialog.addEventListener('close',()=>menu(false));
-  document.querySelector('[aria-controls="creator-studio"]').addEventListener('click',()=>{
+  function openStudio() {
     if (!find('h1')) render('overview');
     dialog.showModal();
     find('h1').focus({preventScroll:true});
+  }
+  document.querySelectorAll('#coba, .studio-preview').forEach(trigger=>{
+    trigger.addEventListener('click',openStudio);
   });
 })();
