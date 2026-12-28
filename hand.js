@@ -55,7 +55,7 @@
       if (key !== 'overview') cache.delete(key);
       paint();
     };
-    im.src = folder + name + '.webp';
+    im.src = folder + name + '.webp?v=motopedia';
     return im;
   }
   function prepare(key) {

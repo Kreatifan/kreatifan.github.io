@@ -190,7 +190,7 @@ def rounded(name,pos,w,h,d,r,m,parent=None,edge=.035):
     return obj
 
 # A physical cartridge designed around the supplied game wordmark.
-case=link('OMENVEIL')
+case=link('MOTOPEDIA')
 porcelain=mat('Ice white','eeeefa',.25,.06,.23)
 purple=mat('Purple resin','8a42e4',.26,.15,.3)
 seam=mat('Deep violet','402267',.25,.3)
@@ -241,28 +241,29 @@ def label():
     coords=node('TexCoord')
     uv=node('VectorMath');uv.operation='MULTIPLY_ADD'
     tex.links.new(coords.outputs['Generated'],uv.inputs[0])
-    uv.inputs[1].default_value=(.414,.62,1)
-    uv.inputs[2].default_value=(.293,.19,0)
+    uv.inputs[1].default_value=(1,1.5,1)
+    uv.inputs[2].default_value=(0,-.25,0)
     logo=node('TexImage')
-    logo.image=bpy.data.images.load(str(root/'assets'/'tpidtb-banner.png'))
+    logo.image=bpy.data.images.load(str(root/'assets'/'motopedia.png'))
+    logo.extension='CLIP'
     tex.links.new(uv.outputs[0],logo.inputs['Vector'])
     grad=node('SeparateXYZ')
     tex.links.new(coords.outputs['Generated'],grad.inputs[0])
     ramp=node('ValToRGB')
     cr=ramp.color_ramp
-    cr.elements[0].color=(*rgb('8548ed'),1)
-    cr.elements[1].color=(*rgb('5731b4'),1)
-    for k,c in [(.16,'382276'),(.48,'0d0a24'),(.64,'130e35'),(.9,'2c1566')]:
+    cr.elements[0].color=(*rgb('f6b260'),1)
+    cr.elements[1].color=(*rgb('ffd289'),1)
+    for k,c in [(.21,'ffdfad'),(.48,'fff2d6'),(.72,'fff0cb'),(.88,'ffdca6')]:
         cr.elements.new(k).color=(*rgb(c),1)
     tex.links.new(grad.outputs['Y'],ramp.inputs[0])
     blend=node('MixRGB')
-    blend.blend_type='ADD'
-    blend.inputs[0].default_value=1
+    blend.blend_type='MIX'
+    tex.links.new(logo.outputs['Alpha'],blend.inputs[0])
     tex.links.new(ramp.outputs[0],blend.inputs[1])
     tex.links.new(logo.outputs[0],blend.inputs[2])
     tex.links.new(blend.outputs[0],bs.inputs['Base Color'])
-    tex.links.new(logo.outputs[0],bs.inputs['Emission Color'])
-    bs.inputs['Emission Strength'].default_value=.9
+    tex.links.new(blend.outputs[0],bs.inputs['Emission Color'])
+    bs.inputs['Emission Strength'].default_value=.24
     bs.inputs['Coat Weight'].default_value=.035
     bs.inputs['Specular IOR Level'].default_value=.045
 label()
@@ -377,7 +378,7 @@ def tailored(name,profile,mats):
     mod.render_levels=1
     return obj
 
-skins=[mat('Honey','ff9c36',.45,.018,.044,.14),mat('Amethyst','9246ed',.425,.03,.045,.11)]
+skins=[mat('Amethyst','9246ed',.425,.03,.045,.11),mat('Honey','ff9c36',.45,.018,.044,.14)]
 arms=[mat('Mandarin','ed5e0b',.46,.05,.03),mat('Iris','4819ac',.46,.05,.03)]
 bands=[mat('Apricot','ffba59',.35),mat('Wisteria','b58fff',.35)]
 for m in arms:
